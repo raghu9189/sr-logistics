@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SR Logistics - Raikal to Jagtial express parcel and cargo transport management application. Live tracking, bookings, and business insights.">
+  <title>SR Logistics - Raikal & Jagtial Transport Service</title>
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Chart.js for Admin Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Header & Navigation -->
+    <header>
+      <div class="nav-wrapper">
+        <div class="brand" data-link="home" id="brand-logo-trigger">
+          <img src="logo.png" alt="SR Logistics Logo" width="42" height="42">
+          <div class="brand-info">
+            <h1>SR LOGISTICS</h1>
+            <p>Raikal - Jagtial Transport Service</p>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-btn active" data-view="home" id="nav-home">
+            <span>🏠</span> Home
+          </button>
+          <button class="nav-btn" data-view="booking" id="nav-booking">
+            <span>📦</span> Book Parcel
+          </button>
+          <button class="nav-btn" data-view="tracking" id="nav-tracking">
+            <span>🔍</span> Track Parcel
+          </button>
+          <button class="nav-btn" data-view="admin" id="nav-admin">
+            <span>📊</span> Admin Portal
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 0. Home Page View -->
+    <main class="view-panel active" id="home-view">
+      <div class="glass-card hero-widget">
+        <div class="hero-content">
+          <h2 class="hero-title">Express Rural Delivery</h2>
+          <p class="hero-subtitle">Connecting Raikal and Jagtial offices daily. Fast, secure, and transparent transport for groceries, hardware, and farm produce.</p>
+          <button class="btn btn-primary" data-link="booking" id="hero-book-btn">Start Booking Now</button>
+        </div>
+      </div>
+
+      <!-- Quick stats overview -->
+      <div class="home-stats-grid">
+        <div class="stat-pill revenue">
+          <div class="stat-pill-icon">💰</div>
+          <div class="stat-pill-info">
+            <p>Total Revenue</p>
+            <h4 id="home-revenue">₹ 0</h4>
+          </div>
+        </div>
+        <div class="stat-pill bookings">
+          <div class="stat-pill-icon">📦</div>
+          <div class="stat-pill-info">
+            <p>Total Bookings</p>
+            <h4 id="home-bookings">0</h4>
+          </div>
+        </div>
+        <div class="stat-pill delivered">
+          <div class="stat-pill-icon">✅</div>
+          <div class="stat-pill-info">
+            <p>Delivered</p>
+            <h4 id="home-completed">0</h4>
+          </div>
+        </div>
+        <div class="stat-pill pending">
+          <div class="stat-pill-icon">⏳</div>
+          <div class="stat-pill-info">
+            <p>In Transit / Pending</p>
+            <h4 id="home-pending">0</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Navigation -->
+      <h2 style="font-size: 1.3rem; font-weight: 700; margin: 32px 0 16px 0;">Quick Services</h2>
+      <div class="quick-actions">
+        <div class="glass-card action-card booking-link" data-link="booking" id="card-action-book">
+          <div class="action-icon">📦</div>
+          <h3>Book a Shipment</h3>
+          <p>Register sender & receiver, measure parcel weights, auto-calculate charges, and instantly generate invoice receipts.</p>
+        </div>
+        <div class="glass-card action-card tracking-link" data-link="tracking" id="card-action-track">
+          <div class="action-icon">📍</div>
+          <h3>Track Shipment</h3>
+          <p>Lookup booking IDs or invoice numbers to see live visual tracking history, driver profiles, and delivery status updates.</p>
+        </div>
+        <div class="glass-card action-card admin-link" data-link="admin" id="card-action-admin">
+          <div class="action-icon">📈</div>
+          <h3>Admin Statistics</h3>
+          <p>Analyze weekly and monthly business analytics, search all records, and update dispatch/delivery logs.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- 1. Parcel Booking Page View -->
+    <section class="view-panel" id="booking-view">
+      <div class="glass-card">
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;">
+          <span>📦</span> New Parcel Booking Form
+        </h2>
+        
+        <form id="booking-form">
+          <div class="form-grid">
+            
+            <!-- Left Column: Address Details -->
+            <div>
+              <h3 class="form-section-title">👤 Sender Details</h3>
+              <div class="form-group">
+                <label for="sender-name">Sender Full Name *</label>
+                <input type="text" id="sender-name" class="form-control" placeholder="e.g. Srinivas Traders" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sender-mobile">Mobile Number *</label>
+                  <input type="tel" id="sender-mobile" class="form-control" placeholder="10-digit mobile" maxlength="10" required>
+                </div>
+                <div class="form-group">
+                  <label for="sender-location">From Location *</label>
+                  <select id="sender-location" class="form-control" required>
+                    <option value="Jagtial" selected>Jagtial</option>
+                    <option value="Raikal">Raikal</option>
+                  </select>
+                </div>
+              </div>
+
+              <h3 class="form-section-title" style="margin-top: 24px;">👤 Receiver Details</h3>
+              <div class="form-group">
+                <label for="receiver-name">Receiver Full Name *</label>
+                <input type="text" id="receiver-name" class="form-control" placeholder="e.g. Ramesh Kirana Store" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="receiver-mobile">Mobile Number *</label>
+                  <input type="tel" id="receiver-mobile" class="form-control" placeholder="10-digit mobile" maxlength="10" required>
+                </div>
+                <div class="form-group">
+                  <label for="receiver-location">To Location *</label>
+                  <select id="receiver-location" class="form-control" required>
+                    <option value="Raikal" selected>Raikal</option>
+                    <option value="Jagtial">Jagtial</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Parcel & Payment details -->
+            <div>
+              <h3 class="form-section-title">📦 Parcel Description</h3>
+              <div class="form-group">
+                <label for="parcel-type">Parcel Type / Goods Description *</label>
+                <input type="text" id="parcel-type" class="form-control" placeholder="e.g. Grocery Items, Seeds, Hardware" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="weight">Weight (KG) *</label>
+                  <input type="number" id="weight" class="form-control" placeholder="Weight in KG" min="1" step="0.1" value="10" required>
+                </div>
+                <div class="form-group">
+                  <label for="bags">Number of Bags *</label>
+                  <input type="number" id="bags" class="form-control" placeholder="No. of bags" min="1" value="1" required>
+                </div>
+              </div>
+
+              <!-- Options -->
+              <div class="form-group">
+                <label>Add-on Options</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="needs-packing" checked>
+                    <span>Request Packing Service (+ ₹20)</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="needs-delivery" checked>
+                    <span>Door Delivery Service (+ ₹30)</span>
+                  </label>
+                </div>
+              </div>
+
+              <h3 class="form-section-title" style="margin-top: 24px;">💳 Payments & Charges</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="payment-mode">Payment Mode</label>
+                  <select id="payment-mode" class="form-control">
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="payment-status">Payment Status</label>
+                  <select id="payment-status" class="form-control">
+                    <option value="Paid">Paid</option>
+                    <option value="Unpaid">Unpaid</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Live Charges Widget -->
+              <div class="charges-preview-card">
+                <h4>Booking Summary Breakdown</h4>
+                <div class="charge-line-items">
+                  <div class="charge-row">
+                    <span>Base Transport Charge</span>
+                    <span id="preview-transport">₹80</span>
+                  </div>
+                  <div class="charge-row">
+                    <span>Packing Service Charge</span>
+                    <span id="preview-packing">₹20</span>
+                  </div>
+                  <div class="charge-row">
+                    <span>Loading & Handling</span>
+                    <span id="preview-loading">₹10</span>
+                  </div>
+                  <div class="charge-row">
+                    <span>Door Delivery Charge</span>
+                    <span id="preview-delivery">₹30</span>
+                  </div>
+                  <div class="charge-row total">
+                    <span>Subtotal Amount</span>
+                    <span id="preview-total">₹140</span>
+                  </div>
+                  <div class="charge-row">
+                    <span>GST (CGST/SGST 0%)</span>
+                    <span id="preview-gst">₹0</span>
+                  </div>
+                  <div class="charge-row grand-total">
+                    <span>Grand Total Due</span>
+                    <span id="preview-grand">₹140</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Buttons -->
+          <div style="margin-top: 24px; display: flex; justify-content: flex-end; gap: 12px;">
+            <button type="reset" class="btn btn-secondary" id="form-reset-btn">Reset</button>
+            <button type="submit" class="btn btn-primary" id="form-submit-btn">✅ Confirm Booking & Print Invoice</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Booked Tracking Page View -->
+    <section class="view-panel" id="tracking-view">
+      <div class="glass-card">
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; text-align: center;">📦 Track Parcel Shipment</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 24px; font-size: 0.95rem;">Enter your Booking ID (BK-XXXX) or Invoice Number to track delivery logs in real-time.</p>
+        
+        <!-- Search bar input -->
+        <div class="search-bar-wrapper">
+          <input type="text" id="track-search-input" class="form-control" placeholder="Enter Booking ID (e.g., BK-1001)">
+          <button class="btn btn-primary" id="track-search-btn">🔍 Search</button>
+        </div>
+
+        <!-- Render Target Area -->
+        <div id="track-result-area">
+          <!-- Initially empty placeholder -->
+          <div class="glass-card" style="text-align: center; padding: 48px 24px; border: 1.5px dashed var(--glass-border);">
+            <span style="font-size: 3rem; display: block; margin-bottom: 16px;">📍</span>
+            <h3>No Active Search</h3>
+            <p style="color: var(--text-secondary); margin-top: 8px;">Please insert a valid transport ID in the search input above to query live locations, driver profiles, and delivery progress status.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. All Bookings Admin Page View -->
+    <section class="view-panel" id="admin-view">
+      
+      <!-- Metrics overview -->
+      <div class="admin-summary-cards">
+        <div class="stat-pill revenue">
+          <div class="stat-pill-icon">💰</div>
+          <div class="stat-pill-info">
+            <p>Net Revenue</p>
+            <h4 id="admin-total-revenue">₹ 0</h4>
+          </div>
+        </div>
+        <div class="stat-pill bookings">
+          <div class="stat-pill-icon">📋</div>
+          <div class="stat-pill-info">
+            <p>Total Shipments</p>
+            <h4 id="admin-total-bookings">0</h4>
+          </div>
+        </div>
+        <div class="stat-pill delivered">
+          <div class="stat-pill-icon">✅</div>
+          <div class="stat-pill-info">
+            <p>Delivered Parcels</p>
+            <h4 id="admin-completed">0</h4>
+          </div>
+        </div>
+        <div class="stat-pill pending">
+          <div class="stat-pill-icon">⏳</div>
+          <div class="stat-pill-info">
+            <p>In Transit</p>
+            <h4 id="admin-pending">0</h4>
+          </div>
+        </div>
+        <div class="stat-pill" style="border-left: 3px solid var(--accent-blue);">
+          <div class="stat-pill-icon">⚖️</div>
+          <div class="stat-pill-info">
+            <p>Avg Parcel Weight</p>
+            <h4 id="admin-avg-weight">0 KG</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts (Weekly and Monthly Stats) -->
+      <div class="admin-charts-container">
+        <div class="chart-wrapper">
+          <h3>📅 Weekly Performance Analytics</h3>
+          <canvas id="weeklyChart"></canvas>
+        </div>
+        <div class="chart-wrapper">
+          <h3>📊 Monthly Performance Analysis (4-Week Grid)</h3>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Table View: All Bookings List -->
+      <div class="glass-card">
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 16px;">📋 Global Shipments Ledger</h3>
+        
+        <div class="table-controls">
+          <div>
+            <input type="text" id="admin-search-input" class="form-control table-search-input" placeholder="Search by name, ID, phone...">
+          </div>
+          <div>
+            <select id="admin-status-filter" class="form-control table-filter-select">
+              <option value="all">All Statuses</option>
+              <option value="Booked">Booked</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Booking Date</th>
+                <th>Sender (From)</th>
+                <th>Receiver (To)</th>
+                <th>Parcel Details</th>
+                <th>Charges</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Courier Assignment</th>
+                <th style="width: 140px;">Operations</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-table-body">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- INVOICE PREVIEW MODAL OVERLAY -->
+  <div class="modal-overlay" id="invoice-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="invoice-modal-title">📄 Invoice Receipt</h3>
+        <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        
+        <!-- Toggle button between Classic and Mobile App layout -->
+        <div class="invoice-toggle-tabs">
+          <button class="invoice-toggle-tab active" data-target="invoice-view-mobile">📱 Mobile App Invoice UI</button>
+          <button class="invoice-toggle-tab" data-target="invoice-view-classic">🖨️ Classic Printed Layout</button>
+        </div>
+
+        <!-- View 1: Mobile App UI Layout Mockup -->
+        <div class="invoice-content-view active" id="invoice-view-mobile">
+          <div class="mobile-invoice-card" id="printable-area-mobile">
+            <div class="mobile-invoice-header">
+              <h4 id="mobile-inv-no">Invoice #1001</h4>
+            </div>
+            <div class="mobile-invoice-body">
+              <div class="mobile-invoice-row">
+                <span style="font-weight: 500;">Date: <b id="mobile-inv-date">18-Jun-2026</b></span>
+                <span style="font-weight: 600;">Status: <span id="mobile-inv-status">Delivered ✅</span></span>
+              </div>
+              
+              <div class="mobile-invoice-row section">
+                <span class="label">Sender</span>
+                <span class="value" id="mobile-sender-name">Srinivas Traders</span>
+                <span class="sub-value" id="mobile-sender-loc">Jagtial</span>
+              </div>
+
+              <div class="mobile-invoice-row section">
+                <span class="label">Receiver</span>
+                <span class="value" id="mobile-receiver-name">Ramesh Kirana Store</span>
+                <span class="sub-value" id="mobile-receiver-loc">Raikal</span>
+              </div>
+
+              <div class="mobile-invoice-row section">
+                <span class="label">Parcel Details</span>
+                <span class="value" id="mobile-parcel-desc">Grocery Items</span>
+                <span class="sub-value" id="mobile-parcel-wt">45 KG</span>
+              </div>
+
+              <div class="mobile-invoice-charges">
+                <div class="mobile-invoice-charge-line">
+                  <span>Transport</span>
+                  <span id="mobile-charge-transport">₹120</span>
+                </div>
+                <div class="mobile-invoice-charge-line">
+                  <span>Packing</span>
+                  <span id="mobile-charge-packing">₹20</span>
+                </div>
+                <div class="mobile-invoice-charge-line">
+                  <span>Loading</span>
+                  <span id="mobile-charge-loading">₹10</span>
+                </div>
+                <div class="mobile-invoice-charge-line">
+                  <span>Delivery</span>
+                  <span id="mobile-charge-delivery">₹30</span>
+                </div>
+              </div>
+
+              <div class="mobile-invoice-total">
+                <span>Total</span>
+                <span id="mobile-charge-total">₹180</span>
+              </div>
+
+              <div class="mobile-invoice-row" style="margin-top: 12px; justify-content: center; background: #f8fafc; border-radius: 8px; padding: 8px;">
+                <span style="font-weight: 700; color: #0f172a;">Payment: <span id="mobile-payment-status" style="color: #10b981;">Paid ✅</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Classic Printed Plain Text Layout -->
+        <div class="invoice-content-view" id="invoice-view-classic">
+          <pre class="classic-invoice-paper" id="printable-area-classic"></pre>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary invoice-share-btn" data-booking-id="">📢 Share Invoice</button>
+        <button class="btn btn-primary invoice-print-btn" data-booking-id="">🖨️ Download PDF / Print</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS UPDATE MODAL OVERLAY -->
+  <div class="modal-overlay" id="status-modal">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="status-modal-title">Update Status</h3>
+        <button class="modal-close-btn" id="status-modal-close-btn">&times;</button>
+      </div>
+      <form id="status-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-booking-id">
+          
+          <div class="form-group">
+            <label for="edit-status">Shipment Status *</label>
+            <select id="edit-status" class="form-control" required>
+              <option value="Booked">Booked</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-driver">Assigned Driver Name *</label>
+            <input type="text" id="edit-driver" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-vehicle">Assigned Vehicle Plate No. *</label>
+            <input type="text" id="edit-vehicle" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('status-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-success">Save Status Logs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Toast Alert Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
